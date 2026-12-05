@@ -6,7 +6,7 @@
   "dependencies": {
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "tabla-datos": "^0.2.0"
+    "tabla-datos": "^0.3.0"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^6.3.0",

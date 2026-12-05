@@ -4,6 +4,14 @@ Todas las versiones de `tabla-datos`. El formato sigue
 [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y las versiones,
 [SemVer](https://semver.org/lang/es/).
 
+## [0.3.0] - 2026-12-05
+
+### Agregado
+
+- Atributo `aspecto="plano"`: buscador y botones de la barra sin borde. El
+  buscador lleva un fondo apenas distinto y los botones son transparentes hasta
+  pasar el mouse; el foco sigue marcado con el color de acento.
+
 ## [0.2.0] - 2026-12-05
 
 ### Agregado

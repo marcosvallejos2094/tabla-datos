@@ -246,7 +246,8 @@ En este modo, «Seleccionar los N» le pide al servidor hasta 10 000 registros.
 ## Estilos
 
 Atributos `tema` (`auto`, `claro`, `oscuro`, `heredar`), `densidad`
-(`compacta`, `normal`, `amplia`), `idioma`, `limite` (registros por página) y
+(`compacta`, `normal`, `amplia`), `aspecto` (`plano`: buscador y botones de la
+barra sin borde, como los botones sutiles de Fluent o Material), `idioma`, `limite` (registros por página) y
 `seleccionable` (casillas para marcar filas). Todo se ajusta con variables `--tdat-*`
 (colores, radios, espacio, alto de fila); con Bootstrap en la página toma sus
 colores. `estilos.capa.css` trae lo mismo dentro de `@layer tabla-datos`.

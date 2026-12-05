@@ -239,3 +239,39 @@
 .tdat .tdat-entrada:focus-visible {
     outline: none;
 }
+
+/*
+ * aspecto="plano": buscador y botones de la barra sin borde. El buscador se
+ * distingue por un fondo apenas más oscuro y los botones quedan transparentes
+ * hasta pasar el mouse. El foco sigue marcado con el color de acento.
+ */
+tabla-datos[aspecto="plano"] .tdat-buscador {
+    border-color: transparent;
+    background: var(--tdat-fondo-suave);
+    transition: border-color var(--tdat-transicion), background-color var(--tdat-transicion);
+}
+
+tabla-datos[aspecto="plano"] .tdat-buscador:hover {
+    background: var(--tdat-fondo-hover);
+}
+
+tabla-datos[aspecto="plano"] .tdat-buscador:focus-within {
+    border-color: var(--tdat-acento);
+    background: var(--tdat-fondo);
+}
+
+/* Sobre el fondo del buscador, las facetas van con el fondo de la tabla. */
+tabla-datos[aspecto="plano"] .tdat-faceta {
+    border-color: transparent;
+    background: var(--tdat-fondo);
+}
+
+tabla-datos[aspecto="plano"] .tdat-barra .tdat-boton:not(.tdat-principal) {
+    border-color: transparent;
+    background: transparent;
+}
+
+tabla-datos[aspecto="plano"] .tdat-barra .tdat-boton:not(.tdat-principal):hover:not(:disabled),
+tabla-datos[aspecto="plano"] .tdat-barra .tdat-boton[aria-expanded="true"] {
+    background: var(--tdat-fondo-hover);
+}
