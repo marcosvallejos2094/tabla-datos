@@ -34,9 +34,10 @@ jobs:
           npm pack --pack-destination "$RUNNER_TEMP"
       - name: Instalar
         working-directory: ejemplos/editores/${{ matrix.proyecto }}
+        # La dependencia apunta al paquete de este commit, no a la versión de npm.
         run: |
+          npm pkg set dependencies.tabla-datos="file:$(ls "$RUNNER_TEMP"/tabla-datos-*.tgz)"
           npm install --no-audit --no-fund
-          npm install --no-audit --no-fund --no-save "$RUNNER_TEMP"/tabla-datos-*.tgz
       - name: Compilar
         working-directory: ejemplos/editores/${{ matrix.proyecto }}
         run: npm run build
