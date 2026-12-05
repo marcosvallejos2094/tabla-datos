@@ -68,6 +68,37 @@ Or from a CDN: `https://cdn.jsdelivr.net/npm/tabla-datos/dist/tabla_datos.js` an
 
 For English texts in the UI, pass `textos` with your own strings (same keys as `web/idiomas/es.js`).
 
+## Frameworks
+
+<table><tr><td align="center" width="86"><img src="imagenes/frameworks/javascript.svg" width="36" height="36" alt=""><br><sub><b>JavaScript</b></sub></td><td align="center" width="86"><img src="imagenes/frameworks/react.svg" width="36" height="36" alt=""><br><sub><b>React</b></sub></td><td align="center" width="86"><img src="imagenes/frameworks/nextjs.svg" width="36" height="36" alt=""><br><sub><b>Next.js</b></sub></td><td align="center" width="86"><img src="imagenes/frameworks/vue.svg" width="36" height="36" alt=""><br><sub><b>Vue</b></sub></td><td align="center" width="86"><img src="imagenes/frameworks/nuxt.svg" width="36" height="36" alt=""><br><sub><b>Nuxt</b></sub></td><td align="center" width="86"><img src="imagenes/frameworks/angular.svg" width="36" height="36" alt=""><br><sub><b>Angular</b></sub></td><td align="center" width="86"><img src="imagenes/frameworks/svelte.svg" width="36" height="36" alt=""><br><sub><b>Svelte</b></sub></td><td align="center" width="86"><img src="imagenes/frameworks/solid.svg" width="36" height="36" alt=""><br><sub><b>Solid</b></sub></td><td align="center" width="86"><img src="imagenes/frameworks/astro.svg" width="36" height="36" alt=""><br><sub><b>Astro</b></sub></td></tr></table>
+
+`<tabla-datos>` is a custom element, so it works anywhere:
+
+- **React / Next.js**: pass data with `ref.current.cargar({ datos, campos })`, listen with
+  `addEventListener`; in Next, inside a `"use client"` component.
+- **Vue 3 / Nuxt**: `compilerOptions.isCustomElement: (tag) => tag === "tabla-datos"`;
+  in Nuxt, import it from a `.client` plugin.
+- **Angular**: `schemas: [CUSTOM_ELEMENTS_SCHEMA]` and `(fila)="…"`.
+- **Svelte**: `bind:this` and `onfila`. **Solid**: `on:fila`.
+- **Astro, Preact, Lit, jQuery, htmx, Alpine.js, Electron, Tauri**: like any HTML element.
+
+Importing the package during server-side rendering is safe: the element is only
+registered in the browser. TypeScript types are included (`ElementoTablaDatos`,
+`OpcionesCarga`, `DefinicionCampo`, `Condicion`, events and `MotorDatos`).
+
+## Try it online
+
+Each button opens a full project in the browser that installs `tabla-datos` from npm.
+
+| Framework | StackBlitz | Code |
+|---|:---:|---|
+| **JavaScript** | [![StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/marcosvallejos2094/tabla-datos/tree/main/ejemplos/editores/javascript?file=src/main.js) | [`javascript/`](ejemplos/editores/javascript) |
+| **React** | [![StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/marcosvallejos2094/tabla-datos/tree/main/ejemplos/editores/react?file=src/App.jsx) | [`react/`](ejemplos/editores/react) |
+| **Vue** | [![StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/marcosvallejos2094/tabla-datos/tree/main/ejemplos/editores/vue?file=src/App.vue) | [`vue/`](ejemplos/editores/vue) |
+| **Angular** | [![StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/marcosvallejos2094/tabla-datos/tree/main/ejemplos/editores/angular?file=src/pedidos.component.ts) | [`angular/`](ejemplos/editores/angular) |
+| **Svelte** | [![StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/marcosvallejos2094/tabla-datos/tree/main/ejemplos/editores/svelte?file=src/App.svelte) | [`svelte/`](ejemplos/editores/svelte) |
+| **Solid** | [![StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/marcosvallejos2094/tabla-datos/tree/main/ejemplos/editores/solid?file=src/App.jsx) | [`solid/`](ejemplos/editores/solid) |
+
 ## Glossary
 
 | Name | Meaning |

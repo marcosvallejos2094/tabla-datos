@@ -1,15 +1,22 @@
 {
   "name": "tabla-datos",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Tabla de registros para la web, sin dependencias: buscador con facetas, filtros, reglas, agrupar, orden, paginado, columnas a mano, selección y totales. Núcleo WebAssembly, componente web y CSS.",
   "type": "module",
   "main": "./dist/tabla_datos.js",
   "module": "./dist/tabla_datos.js",
+  "types": "./dist/tabla_datos.d.ts",
   "unpkg": "./dist/tabla_datos.js",
   "jsdelivr": "./dist/tabla_datos.js",
   "exports": {
-    ".": "./dist/tabla_datos.js",
-    "./ligera": "./dist/tabla_datos_ligera.js",
+    ".": {
+      "types": "./dist/tabla_datos.d.ts",
+      "default": "./dist/tabla_datos.js"
+    },
+    "./ligera": {
+      "types": "./dist/tabla_datos_ligera.d.ts",
+      "default": "./dist/tabla_datos_ligera.js"
+    },
     "./estilos.css": "./dist/tabla_datos.css",
     "./estilos.capa.css": "./dist/tabla_datos.capa.css",
     "./tabla_datos.wasm": "./dist/tabla_datos.wasm"

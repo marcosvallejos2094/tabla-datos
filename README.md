@@ -4,7 +4,7 @@
 
 # tabla-datos
 
-[![pruebas](https://github.com/marcosvallejos2094/tabla-datos/actions/workflows/pruebas.yml/badge.svg)](https://github.com/marcosvallejos2094/tabla-datos/actions/workflows/pruebas.yml) [![licencia](https://img.shields.io/badge/licencia-Apache%202.0-0b6e8f)](LICENSE) [![dependencias](https://img.shields.io/badge/dependencias-0-0b6e8f)](package.json)
+[![pruebas](https://github.com/marcosvallejos2094/tabla-datos/actions/workflows/pruebas.yml/badge.svg)](https://github.com/marcosvallejos2094/tabla-datos/actions/workflows/pruebas.yml) [![licencia](https://img.shields.io/badge/licencia-Apache%202.0-0b6e8f)](LICENSE) [![ejemplos](https://github.com/marcosvallejos2094/tabla-datos/actions/workflows/editores.yml/badge.svg)](https://github.com/marcosvallejos2094/tabla-datos/actions/workflows/editores.yml) [![dependencias](https://img.shields.io/badge/dependencias-0-0b6e8f)](package.json)
 
 **Tabla de registros para la web, sin dependencias.**
 
@@ -68,6 +68,50 @@ y `…/dist/tabla_datos.css`.
 ```
 
 `npm run ejemplo` construye y sirve el ejemplo en `http://127.0.0.1:8020/ejemplos/`.
+
+## Frameworks
+
+<table><tr><td align="center" width="86"><img src="imagenes/frameworks/javascript.svg" width="36" height="36" alt=""><br><sub><b>JavaScript</b></sub></td><td align="center" width="86"><img src="imagenes/frameworks/react.svg" width="36" height="36" alt=""><br><sub><b>React</b></sub></td><td align="center" width="86"><img src="imagenes/frameworks/nextjs.svg" width="36" height="36" alt=""><br><sub><b>Next.js</b></sub></td><td align="center" width="86"><img src="imagenes/frameworks/vue.svg" width="36" height="36" alt=""><br><sub><b>Vue</b></sub></td><td align="center" width="86"><img src="imagenes/frameworks/nuxt.svg" width="36" height="36" alt=""><br><sub><b>Nuxt</b></sub></td><td align="center" width="86"><img src="imagenes/frameworks/angular.svg" width="36" height="36" alt=""><br><sub><b>Angular</b></sub></td><td align="center" width="86"><img src="imagenes/frameworks/svelte.svg" width="36" height="36" alt=""><br><sub><b>Svelte</b></sub></td><td align="center" width="86"><img src="imagenes/frameworks/solid.svg" width="36" height="36" alt=""><br><sub><b>Solid</b></sub></td><td align="center" width="86"><img src="imagenes/frameworks/astro.svg" width="36" height="36" alt=""><br><sub><b>Astro</b></sub></td></tr></table>
+
+Es un elemento HTML propio (`<tabla-datos>`), así que funciona en cualquier proyecto:
+
+- **React / Next.js**: los datos van con `ref.current.cargar({ datos, campos })` y los
+  eventos con `addEventListener`; en Next, dentro de un componente `"use client"`.
+- **Vue 3 / Nuxt**: `compilerOptions.isCustomElement: (tag) => tag === "tabla-datos"`;
+  en Nuxt, además, importarla desde un plugin `.client`.
+- **Angular**: `schemas: [CUSTOM_ELEMENTS_SCHEMA]` en el componente y `(fila)="…"`.
+- **Svelte**: directo, con `bind:this` y `onfila`. **Solid**: directo, con `on:fila`.
+- **Astro, Preact, Lit, jQuery, htmx, Alpine.js, Electron y Tauri**: como cualquier elemento HTML.
+
+Con renderizado en el servidor el paquete se importa sin errores: el elemento se
+registra solo en el navegador.
+
+### TypeScript
+
+El paquete trae sus tipos: opciones de `cargar()`, campos, condiciones, eventos
+(`fila`, `seleccion`, `cambio`) y `MotorDatos`. `document.querySelector("tabla-datos")`
+ya devuelve `ElementoTablaDatos`. Si los campos están en un `.js`, anotalos para que
+`tipo` y `operador` no se lean como texto suelto:
+
+```js
+/** @type {Record<string, import("tabla-datos").DefinicionCampo>} */
+export const campos = { total: { etiqueta: "Total", tipo: "moneda", sumar: true } };
+```
+
+## Probala en línea
+
+Sin instalar nada: cada botón abre un proyecto completo en el navegador, que instala
+`tabla-datos` desde npm y muestra 500 pedidos de ejemplo. Se puede editar, correr y
+guardar una copia propia. El código está en [`ejemplos/editores/`](ejemplos/editores).
+
+| Framework | StackBlitz | Código |
+|---|:---:|---|
+| **JavaScript** | [![StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/marcosvallejos2094/tabla-datos/tree/main/ejemplos/editores/javascript?file=src/main.js) | [`javascript/`](ejemplos/editores/javascript) |
+| **React** | [![StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/marcosvallejos2094/tabla-datos/tree/main/ejemplos/editores/react?file=src/App.jsx) | [`react/`](ejemplos/editores/react) |
+| **Vue** | [![StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/marcosvallejos2094/tabla-datos/tree/main/ejemplos/editores/vue?file=src/App.vue) | [`vue/`](ejemplos/editores/vue) |
+| **Angular** | [![StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/marcosvallejos2094/tabla-datos/tree/main/ejemplos/editores/angular?file=src/pedidos.component.ts) | [`angular/`](ejemplos/editores/angular) |
+| **Svelte** | [![StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/marcosvallejos2094/tabla-datos/tree/main/ejemplos/editores/svelte?file=src/App.svelte) | [`svelte/`](ejemplos/editores/svelte) |
+| **Solid** | [![StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/marcosvallejos2094/tabla-datos/tree/main/ejemplos/editores/solid?file=src/App.jsx) | [`solid/`](ejemplos/editores/solid) |
 
 ## Campos
 

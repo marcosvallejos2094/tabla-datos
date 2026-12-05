@@ -1,0 +1,8 @@
+{
+  "name": "tabla-datos-javascript",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "vite", "start": "vite", "build": "vite build" },
+  "dependencies": { "tabla-datos": "^0.2.0" },
+  "devDependencies": { "vite": "^8.4.0" }
+}
