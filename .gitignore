@@ -1,0 +1,4 @@
+nucleo/target/
+dist/
+node_modules/
+*.tgz

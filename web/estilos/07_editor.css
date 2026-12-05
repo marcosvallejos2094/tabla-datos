@@ -1,0 +1,199 @@
+/* --- Editor de reglas (ventana modal) ------------------------------------------ */
+
+.tdat-editor {
+    box-sizing: border-box;
+    width: min(46rem, calc(100vw - 2rem));
+    max-height: calc(100vh - 4rem);
+    padding: 0;
+    border: 0;
+    border-radius: var(--tdat-radio-dialogo);
+    background: var(--tdat-fondo-menu);
+    box-shadow: var(--tdat-sombra-menu);
+    color: var(--tdat-texto);
+}
+
+.tdat-editor[open] {
+    animation: tdat-abrir 160ms ease-out;
+}
+
+.tdat-editor::backdrop {
+    background: var(--tdat-velo);
+}
+
+.tdat-editor-cuerpo {
+    display: flex;
+    flex-direction: column;
+    gap: calc(var(--tdat-espacio) * 1.5);
+    padding: calc(var(--tdat-espacio) * 2.5);
+}
+
+.tdat-editor-titulo {
+    margin: 0;
+    font-size: 1.15em;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+.tdat-cumplir {
+    display: flex;
+    gap: 0.4em;
+    align-items: center;
+    color: var(--tdat-texto-suave);
+}
+
+.tdat-conector {
+    padding: 1px 0.5em;
+    border: 1px solid var(--tdat-borde);
+    border-radius: var(--tdat-radio-faceta);
+    background: var(--tdat-fondo-suave);
+    color: var(--tdat-texto);
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.tdat-reglas {
+    display: flex;
+    flex-direction: column;
+    gap: var(--tdat-espacio);
+}
+
+.tdat-subgrupo {
+    display: flex;
+    flex-direction: column;
+    gap: var(--tdat-espacio);
+    padding-left: calc(var(--tdat-espacio) * 2);
+    border-left: 2px solid var(--tdat-borde);
+}
+
+.tdat-regla {
+    display: grid;
+    grid-template-columns: minmax(8rem, 1fr) minmax(8rem, 1fr) minmax(10rem, 1.6fr) auto;
+    gap: var(--tdat-espacio);
+    align-items: start;
+}
+
+.tdat-control {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    height: var(--tdat-alto-control);
+    padding: 0 var(--tdat-espacio);
+    border: 1px solid var(--tdat-borde);
+    border-radius: var(--tdat-radio);
+    background: var(--tdat-fondo);
+    color: inherit;
+    font: inherit;
+}
+
+.tdat-control:focus {
+    border-color: var(--tdat-acento);
+    outline: none;
+}
+
+.tdat-valor {
+    display: flex;
+    position: relative;
+    flex-wrap: wrap;
+    gap: calc(var(--tdat-espacio) / 2);
+    align-items: center;
+}
+
+.tdat-valor > .tdat-control {
+    flex: 1 1 6rem;
+}
+
+.tdat-fichas {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    gap: 4px;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: var(--tdat-alto-control);
+    padding: 3px;
+    border: 1px solid var(--tdat-borde);
+    border-radius: var(--tdat-radio);
+}
+
+.tdat-fichas:focus-within {
+    border-color: var(--tdat-acento);
+}
+
+.tdat-fichas .tdat-ficha {
+    margin: 0;
+}
+
+.tdat-fichas .tdat-elegir {
+    flex: 1;
+    min-width: 5rem;
+    height: calc(var(--tdat-alto-control) - 8px);
+    border: 0;
+}
+
+.tdat-opciones {
+    position: absolute;
+    top: calc(100% + 4px);
+    right: 0;
+    left: 0;
+    z-index: 2;
+    max-height: 14rem;
+    overflow-y: auto;
+    padding: calc(var(--tdat-espacio) / 2);
+    border-radius: var(--tdat-radio-menu);
+    background: var(--tdat-fondo-menu);
+    box-shadow: var(--tdat-sombra-menu);
+}
+
+.tdat-opciones[hidden] {
+    display: none;
+}
+
+.tdat-acciones {
+    display: flex;
+    gap: 2px;
+    justify-content: flex-end;
+    /* Ancho de tres botones: los íconos quedan en columna aunque falte «agrupar». */
+    width: calc(var(--tdat-alto-control) * 3 + 4px);
+}
+
+.tdat-crudo {
+    grid-column: 1 / 4;
+    align-self: center;
+    overflow: hidden;
+    color: var(--tdat-texto-suave);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.tdat-error {
+    margin: 0;
+    color: var(--tdat-error);
+}
+
+.tdat-error[hidden] {
+    display: none;
+}
+
+.tdat-editor-pie {
+    display: flex;
+    gap: var(--tdat-espacio);
+    padding-top: var(--tdat-espacio);
+}
+
+@keyframes tdat-abrir {
+    from {
+        opacity: 0;
+        transform: scale(0.98);
+    }
+}
+
+@media (max-width: 40rem) {
+    .tdat-regla {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .tdat-valor {
+        grid-column: 1 / -1;
+    }
+}

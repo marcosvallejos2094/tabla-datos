@@ -1,0 +1,37 @@
+/* --- Movimiento reducido, contraste e impresión ---------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .tdat-menu,
+    .tdat-sugerencias,
+    .tdat-editor[open] {
+        animation: none;
+    }
+
+    .tdat-boton:active:not(:disabled) {
+        transform: none;
+    }
+
+    .tdat-desplegar {
+        transition: none;
+    }
+}
+
+@media (prefers-contrast: more) {
+    tabla-datos {
+        --tdat-borde-tabla: var(--tdat-borde);
+    }
+}
+
+@media print {
+    .tdat-barra,
+    .tdat-seleccion,
+    .tdat-menu,
+    .tdat-casilla,
+    .tdat-opcionales {
+        display: none;
+    }
+
+    .tdat-desplazable {
+        overflow: visible;
+    }
+}

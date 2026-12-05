@@ -1,0 +1,244 @@
+/*
+ * tabla-datos — estilos.
+ *
+ * Pensado para integrarse en el proyecto que lo use, no para imponerse:
+ * - Hereda la fuente y escala con el tamaño de letra de la página.
+ * - Si la página usa Bootstrap, toma sus colores, bordes y radios.
+ * - Todo se ajusta con variables --tdat-* (lista en el README).
+ * - Sin !important: cualquier estilo del proyecto lo puede pisar.
+ *
+ * Atributos del elemento:
+ * - tema="auto" (por defecto): sigue al proyecto (.dark, [data-theme], [data-bs-theme]) o al sistema.
+ * - tema="claro" | "oscuro": fijo.
+ * - tema="heredar": toma color, fondo y fuente de donde está puesto.
+ * - densidad="compacta" | "normal" | "amplia".
+ */
+
+tabla-datos {
+    --tdat-fuente: inherit;
+    --tdat-tamanio: 0.875em;
+    --tdat-interlineado: 1.4;
+
+    /* Ritmo: todo espacio sale de esta unidad (múltiplos de 4/8). */
+    --tdat-espacio: 0.5rem;
+    --tdat-alto-control: calc(var(--tdat-espacio) * 4);
+    --tdat-alto-fila: calc(var(--tdat-espacio) * 3.75);
+    --tdat-celda-x: calc(var(--tdat-espacio) * 1.5);
+    /* Anchos fijos de la casilla de selección y de la última columna (botón de columnas). */
+    --tdat-ancho-casilla: calc(var(--tdat-celda-x) + 1.75rem);
+    --tdat-ancho-final: calc(var(--tdat-alto-control) + var(--tdat-espacio));
+
+    /* Forma: radios concéntricos (menú = radio + su relleno). */
+    --tdat-radio: var(--bs-border-radius, 6px);
+    --tdat-radio-menu: calc(var(--tdat-radio) + var(--tdat-espacio) / 2);
+    --tdat-radio-dialogo: calc(var(--tdat-radio) + var(--tdat-espacio) * 2.5);
+    --tdat-radio-faceta: max(2px, calc(var(--tdat-radio) - 3px)); /* dentro del buscador, con 3px de relleno */
+
+    /* Color: neutros con un leve tinte frío, nunca gris puro. */
+    --tdat-fondo: var(--bs-body-bg, #ffffff);
+    --tdat-fondo-encabezado: var(--tdat-fondo);
+    --tdat-fondo-menu: var(--tdat-fondo);
+    --tdat-fondo-suave: var(--bs-tertiary-bg, #f5f6f8);
+    --tdat-fondo-hover: var(--bs-secondary-bg, #eceef1);
+    --tdat-borde: var(--bs-border-color, #d9dde2);
+    /* Tabla: líneas y franjas sacadas del color del texto, así quedan apagadas
+     * en cualquier tema. Solo líneas horizontales; la zebra apenas se nota. */
+    --tdat-borde-tabla: color-mix(in srgb, var(--tdat-texto) 8%, var(--tdat-fondo));
+    --tdat-borde-encabezado: color-mix(in srgb, var(--tdat-texto) 14%, var(--tdat-fondo));
+    --tdat-zebra: color-mix(in srgb, var(--tdat-texto) 2%, var(--tdat-fondo));
+    --tdat-fila-hover: color-mix(in srgb, var(--tdat-texto) 5%, var(--tdat-fondo));
+    --tdat-texto: var(--bs-body-color, #1c2026);
+    --tdat-texto-suave: var(--bs-secondary-color, #5f6873);
+    --tdat-acento: var(--bs-primary, #4f46e5);
+    --tdat-acento-texto: #ffffff;
+    --tdat-acento-hover: color-mix(in srgb, var(--tdat-acento) 88%, #000000);
+    --tdat-marcada: color-mix(in srgb, var(--tdat-acento) 8%, var(--tdat-fondo));
+    --tdat-foco: var(--tdat-acento);
+    --tdat-error: var(--bs-danger, #b42318);
+    --tdat-sombra-menu: 0 6px 20px rgb(15 20 30 / 0.12), 0 0 0 1px rgb(15 20 30 / 0.06);
+    --tdat-velo: rgb(15 20 30 / 0.32);
+
+    --tdat-capa-menu: 1000;
+    --tdat-transicion: 120ms ease-out;
+
+    display: block;
+    position: relative;
+    color: var(--tdat-texto);
+    background: var(--tdat-fondo);
+    font-family: var(--tdat-fuente);
+    font-size: var(--tdat-tamanio);
+    line-height: var(--tdat-interlineado);
+    color-scheme: light;
+}
+
+/* --- Oscuro --------------------------------------------------------------- */
+
+tabla-datos[tema="oscuro"],
+:where(.dark, [data-theme="dark"], [data-bs-theme="dark"], [data-color-scheme="dark"])
+    tabla-datos:not([tema="claro"], [tema="heredar"]) {
+    --tdat-fondo: var(--bs-body-bg, #17181b);
+    --tdat-fondo-menu: var(--bs-body-bg, #1f2023);
+    --tdat-fondo-suave: var(--bs-tertiary-bg, #1f2023);
+    --tdat-fondo-hover: var(--bs-secondary-bg, #2a2b2f);
+    --tdat-borde: var(--bs-border-color, #3a3c41);
+    --tdat-texto: var(--bs-body-color, #e8e9ec);
+    --tdat-texto-suave: var(--bs-secondary-color, #9b9fa8);
+    --tdat-acento: var(--bs-primary, #818cf8);
+    --tdat-acento-texto: #111218;
+    --tdat-acento-hover: color-mix(in srgb, var(--tdat-acento) 88%, #ffffff);
+    --tdat-marcada: color-mix(in srgb, var(--tdat-acento) 14%, var(--tdat-fondo));
+    --tdat-error: var(--bs-danger, #f97066);
+    --tdat-sombra-menu: 0 6px 20px rgb(0 0 0 / 0.5), 0 0 0 1px rgb(255 255 255 / 0.08);
+    --tdat-velo: rgb(0 0 0 / 0.55);
+    --tdat-borde-tabla: color-mix(in srgb, var(--tdat-texto) 10%, var(--tdat-fondo));
+    --tdat-borde-encabezado: color-mix(in srgb, var(--tdat-texto) 17%, var(--tdat-fondo));
+    --tdat-zebra: color-mix(in srgb, var(--tdat-texto) 3%, var(--tdat-fondo));
+    --tdat-fila-hover: color-mix(in srgb, var(--tdat-texto) 7%, var(--tdat-fondo));
+    color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+    tabla-datos:not([tema="claro"], [tema="oscuro"], [tema="heredar"]):not(
+            :where(.light, [data-theme="light"], [data-bs-theme="light"], [data-color-scheme="light"]) *
+        ) {
+        --tdat-fondo: var(--bs-body-bg, #17181b);
+        --tdat-fondo-menu: var(--bs-body-bg, #1f2023);
+        --tdat-fondo-suave: var(--bs-tertiary-bg, #1f2023);
+        --tdat-fondo-hover: var(--bs-secondary-bg, #2a2b2f);
+        --tdat-borde: var(--bs-border-color, #3a3c41);
+        --tdat-texto: var(--bs-body-color, #e8e9ec);
+        --tdat-texto-suave: var(--bs-secondary-color, #9b9fa8);
+        --tdat-acento: var(--bs-primary, #818cf8);
+        --tdat-acento-texto: #111218;
+        --tdat-acento-hover: color-mix(in srgb, var(--tdat-acento) 88%, #ffffff);
+        --tdat-marcada: color-mix(in srgb, var(--tdat-acento) 14%, var(--tdat-fondo));
+        --tdat-error: var(--bs-danger, #f97066);
+        --tdat-sombra-menu: 0 6px 20px rgb(0 0 0 / 0.5), 0 0 0 1px rgb(255 255 255 / 0.08);
+        --tdat-velo: rgb(0 0 0 / 0.55);
+        --tdat-borde-tabla: color-mix(in srgb, var(--tdat-texto) 10%, var(--tdat-fondo));
+        --tdat-borde-encabezado: color-mix(in srgb, var(--tdat-texto) 17%, var(--tdat-fondo));
+        --tdat-zebra: color-mix(in srgb, var(--tdat-texto) 3%, var(--tdat-fondo));
+        --tdat-fila-hover: color-mix(in srgb, var(--tdat-texto) 7%, var(--tdat-fondo));
+        color-scheme: dark;
+    }
+}
+
+/* --- Heredar: se mimetiza con el contenedor --------------------------------- */
+
+tabla-datos[tema="heredar"] {
+    --tdat-fondo: transparent;
+    --tdat-fondo-pagina: Canvas;
+    --tdat-fondo-encabezado: var(--tdat-fondo-pagina);
+    --tdat-fondo-menu: var(--tdat-fondo-pagina);
+    --tdat-fondo-suave: color-mix(in srgb, currentColor 5%, transparent);
+    --tdat-fondo-hover: color-mix(in srgb, currentColor 9%, transparent);
+    --tdat-borde: color-mix(in srgb, currentColor 18%, transparent);
+    --tdat-texto: currentColor;
+    --tdat-texto-suave: color-mix(in srgb, currentColor 62%, transparent);
+    --tdat-acento: var(--bs-primary, LinkText);
+    --tdat-acento-texto: Canvas;
+    --tdat-marcada: color-mix(in srgb, currentColor 8%, transparent);
+    --tdat-borde-tabla: color-mix(in srgb, currentColor 9%, transparent);
+    --tdat-borde-encabezado: color-mix(in srgb, currentColor 16%, transparent);
+    --tdat-zebra: color-mix(in srgb, currentColor 2.5%, transparent);
+    --tdat-fila-hover: color-mix(in srgb, currentColor 6%, transparent);
+    color: inherit;
+    color-scheme: inherit;
+}
+
+/* --- Densidad --------------------------------------------------------------- */
+
+tabla-datos[densidad="compacta"] {
+    --tdat-espacio: 0.375rem;
+}
+
+tabla-datos[densidad="amplia"] {
+    --tdat-espacio: 0.625rem;
+}
+
+/* --- Piezas comunes ---------------------------------------------------------- */
+
+.tdat svg {
+    width: 1em;
+    height: 1em;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex: none;
+}
+
+.tdat-boton {
+    display: inline-flex;
+    gap: calc(var(--tdat-espacio) * 0.75);
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    height: var(--tdat-alto-control);
+    padding: 0 calc(var(--tdat-espacio) * 1.25);
+    border: 1px solid var(--tdat-borde);
+    border-radius: var(--tdat-radio);
+    background: var(--tdat-fondo);
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    transition: background-color var(--tdat-transicion), transform 100ms ease-out;
+}
+
+.tdat-boton:hover:not(:disabled) {
+    background: var(--tdat-fondo-hover);
+}
+
+.tdat-boton:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+.tdat-boton:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.tdat-boton.tdat-icono {
+    width: var(--tdat-alto-control);
+    padding: 0;
+    border-color: transparent;
+    background: transparent;
+}
+
+.tdat-boton.tdat-icono:hover:not(:disabled) {
+    background: var(--tdat-fondo-hover);
+}
+
+.tdat-boton.tdat-principal {
+    border-color: var(--tdat-acento);
+    background: var(--tdat-acento);
+    color: var(--tdat-acento-texto);
+    font-weight: 500;
+}
+
+.tdat-boton.tdat-principal:hover {
+    background: var(--tdat-acento-hover);
+}
+
+.tdat-enlace {
+    display: inline-flex;
+    gap: calc(var(--tdat-espacio) / 2);
+    align-items: center;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--tdat-acento);
+    font: inherit;
+    cursor: pointer;
+}
+
+.tdat-enlace:hover {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.tdat :focus-visible {
+    outline: 2px solid var(--tdat-foco);
+    outline-offset: 1px;
+}

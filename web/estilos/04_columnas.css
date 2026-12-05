@@ -1,0 +1,128 @@
+/* --- Columnas: ancho y orden a mano ---------------------------------------------- */
+
+.tdat-tabla thead th[data-col] {
+    user-select: none;
+    touch-action: pan-y; /* en pantallas táctiles, arrastrar el encabezado de lado mueve la columna */
+}
+
+/* Asa del borde derecho: invisible hasta pasar por encima; la línea marca dónde se corta. */
+.tdat-asa {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 7px;
+    cursor: col-resize;
+    touch-action: none;
+}
+
+.tdat-asa::after {
+    content: "";
+    position: absolute;
+    top: 25%;
+    right: 3px;
+    bottom: 25%;
+    width: 1px;
+    background: var(--tdat-borde);
+    opacity: 0;
+    transition: opacity var(--tdat-transicion);
+}
+
+.tdat-tabla thead th:hover .tdat-asa::after {
+    opacity: 1;
+}
+
+.tdat-asa:hover::after,
+.tdat-asa:active::after {
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    right: 2px;
+    background: var(--tdat-acento);
+    opacity: 1;
+}
+
+/* Anchos fijos: cada columna mide lo que se eligió y el texto largo se corta con «…». */
+.tdat-tabla.tdat-fija {
+    table-layout: fixed;
+}
+
+.tdat-tabla.tdat-fija col.tdat-col-casilla {
+    width: var(--tdat-ancho-casilla);
+}
+
+.tdat-tabla.tdat-fija th,
+.tdat-tabla.tdat-fija td {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.tdat-tabla.tdat-fija .tdat-opcionales {
+    width: auto;
+}
+
+.tdat-ordenar,
+.tdat-titulo {
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.tdat-ordenar > span:first-child,
+.tdat-titulo > span:first-child {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.tdat-titulo {
+    display: inline-flex;
+    gap: 0.3em;
+    align-items: center;
+    vertical-align: middle;
+}
+
+/* Arrastre: la columna tomada se levanta y sigue al puntero; las vecinas se corren. */
+.tdat-tabla.tdat-moviendo {
+    cursor: grabbing;
+    user-select: none;
+}
+
+.tdat-tabla.tdat-moviendo .tdat-asa {
+    display: none;
+}
+
+.tdat-tabla.tdat-moviendo th[data-col],
+.tdat-tabla.tdat-moviendo td {
+    transition: transform 160ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.tdat-tabla.tdat-moviendo .tdat-movida {
+    z-index: 3;
+    background: var(--tdat-fondo-suave);
+    box-shadow: inset 1px 0 var(--tdat-borde), inset -1px 0 var(--tdat-borde);
+}
+
+/* La columna tomada sigue al puntero sin demora, encabezado incluido: la regla
+ * de las vecinas (th[data-col]) es más específica y le daba 160 ms al título. */
+.tdat-tabla.tdat-moviendo :is(th[data-col], td).tdat-movida {
+    transition: none;
+}
+
+.tdat-tabla.tdat-moviendo tbody td.tdat-movida {
+    position: relative;
+}
+
+.tdat-tabla.tdat-moviendo th.tdat-movida {
+    z-index: 4;
+    color: var(--tdat-texto);
+}
+
+.tdat-tabla.tdat-moviendo :is(th[data-col], td).tdat-movida.tdat-asentando {
+    transition: transform 160ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tdat-tabla.tdat-moviendo th[data-col],
+    .tdat-tabla.tdat-moviendo td {
+        transition: none;
+    }
+}

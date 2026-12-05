@@ -1,0 +1,53 @@
+# Publica en npm cuando se publica una versión en GitHub (Releases).
+# Usa «trusted publishing» de npm: GitHub se identifica ante npm sin guardar
+# ninguna clave en el repositorio, y el paquete sale con «provenance», una firma
+# pública que prueba que se construyó acá, desde este código.
+#
+# Requisitos, una sola vez: la primera versión se publica a mano (npm pide 2FA);
+# después, en npmjs.com → tabla-datos → Settings → Trusted publishing, agregar
+# GitHub Actions con este repositorio y el archivo «publicar.yml», y crear la
+# variable del repositorio NPM_LISTO = true (Settings → Secrets and variables →
+# Actions → Variables). Sin esa variable, los releases no intentan publicar en npm.
+name: Publicar en npm
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publicar:
+    if: vars.NPM_LISTO == 'true' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Rust con destino WebAssembly
+        run: rustup target add wasm32-unknown-unknown
+
+      # npm 11.5 o más nuevo: el que trae trusted publishing.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+
+      - name: Construir
+        run: node herramientas/construir.mjs
+
+      - name: Pruebas
+        run: |
+          cd nucleo && cargo test --quiet && cd ..
+          node --test pruebas/*.test.mjs
+
+      - name: La versión del paquete coincide con la etiqueta
+        if: github.event_name == 'release'
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          test "v${version}" = "${GITHUB_REF_NAME}" || { echo "package.json dice ${version} y la etiqueta es ${GITHUB_REF_NAME}"; exit 1; }
+
+      - name: Publicar
+        run: npm publish --provenance --access public

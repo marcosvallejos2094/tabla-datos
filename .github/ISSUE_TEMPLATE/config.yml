@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Preguntas e ideas · Questions and ideas
+    url: https://github.com/marcosvallejos2094/tabla-datos/discussions
+    about: Para dudas de uso, mejor en Discussions · For usage questions, use Discussions
+  - name: Documentación · Docs
+    url: https://github.com/marcosvallejos2094/tabla-datos#readme
+    about: Antes de preguntar, mirá el README · Check the README first

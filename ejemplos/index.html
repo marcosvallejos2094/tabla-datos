@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>tabla-datos · ejemplo</title>
+    <link rel="stylesheet" href="../dist/tabla_datos.css">
+    <style>
+        body { margin: 0; font: 15px/1.4 system-ui, sans-serif; background: #f5f6f8; color: #1c2026; }
+        body.oscuro { background: #0f1012; color: #e8e9ec; }
+        /* La tabla ocupa la página de lado a lado y hasta abajo: el encabezado
+         * de la página es una franja fija y la tabla se desplaza por dentro. */
+        body { display: flex; flex-direction: column; height: 100dvh; overflow: hidden; }
+        header { display: flex; gap: 16px; align-items: center; padding: 12px 16px; }
+        h1 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
+        #registro { flex: 1; min-width: 0; margin: 0; overflow: hidden; font-size: 13px; color: #5f6873; white-space: nowrap; text-overflow: ellipsis; }
+        body.oscuro #registro { color: #9b9fa8; }
+        header label { font-size: 13px; }
+        main { flex: 1; min-height: 0; border-top: 1px solid rgb(15 20 30 / 0.08); }
+        body.oscuro main { border-top-color: rgb(255 255 255 / 0.08); }
+        main tabla-datos { height: 100%; }
+        main tabla-datos .tdat { display: flex; flex-direction: column; height: 100%; }
+        main tabla-datos .tdat-desplazable { flex: 1; min-height: 0; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Pedidos</h1>
+        <p id="registro"></p>
+        <label>Tema
+            <select id="tema">
+                <option value="auto">Según el sistema</option>
+                <option value="claro">Claro</option>
+                <option value="oscuro">Oscuro</option>
+            </select>
+        </label>
+    </header>
+    <main><tabla-datos id="tabla" seleccionable></tabla-datos></main>
+    <script type="module">
+        import "../dist/tabla_datos.js";
+        import { CAMPOS, FILTROS, generarPedidos } from "./datos.js";
+
+        const tabla = document.querySelector("#tabla");
+        const parametros = new URLSearchParams(location.search);
+        const tema = parametros.get("tema") ?? "auto";
+        tabla.setAttribute("tema", tema);
+        document.querySelector("#tema").value = tema;
+        const oscuro = () => tabla.getAttribute("tema") === "oscuro" || (tabla.getAttribute("tema") === "auto" && matchMedia("(prefers-color-scheme: dark)").matches);
+        document.body.classList.toggle("oscuro", oscuro());
+        document.querySelector("#tema").addEventListener("change", (e) => {
+            tabla.setAttribute("tema", e.target.value);
+            document.body.classList.toggle("oscuro", oscuro());
+        });
+
+        await tabla.cargar({
+            datos: generarPedidos(Number(parametros.get("cantidad") ?? 5000)),
+            campos: CAMPOS,
+            filtros: FILTROS,
+            orden: [{ campo: "fecha", descendente: true }],
+        });
+        const registro = document.querySelector("#registro");
+        tabla.addEventListener("fila", (e) => (registro.textContent = `Abrir ${e.detail.registro.numero}`));
+        tabla.addEventListener("cambio", (e) => (registro.textContent = `Condición: ${JSON.stringify(e.detail.condicion)}`));
+        window.tabla = tabla;
+    </script>
+</body>
+</html>

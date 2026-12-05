@@ -1,0 +1,32 @@
+# Construye la librería y corre todas las pruebas en cada push y en cada pull request.
+name: Pruebas
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Rust con destino WebAssembly
+        run: rustup target add wasm32-unknown-unknown
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Construir
+        run: node herramientas/construir.mjs
+
+      - name: Pruebas del núcleo (Rust)
+        run: cd nucleo && cargo test --quiet
+
+      - name: Pruebas de la librería (Node)
+        run: node --test pruebas/*.test.mjs

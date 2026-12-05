@@ -1,0 +1,29 @@
+name: Reportar un error · Bug report
+description: Algo no funciona como debería · Something doesn't work as expected
+labels: ["error"]
+body:
+  - type: textarea
+    id: que_paso
+    attributes:
+      label: Qué pasó · What happened
+      description: Qué esperabas y qué pasó en cambio · What you expected and what happened instead
+    validations:
+      required: true
+  - type: textarea
+    id: como_repetirlo
+    attributes:
+      label: Cómo repetirlo · How to reproduce
+      description: Pasos o un ejemplo mínimo con datos inventados · Steps or a minimal example with made-up data
+      render: html
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Versión · Version
+      placeholder: "0.1.0"
+  - type: input
+    id: entorno
+    attributes:
+      label: Navegador y framework · Browser and framework
+      placeholder: "Chrome 140, React 19"

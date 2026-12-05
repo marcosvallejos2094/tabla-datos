@@ -1,0 +1,158 @@
+/* --- Tabla --------------------------------------------------------------------
+ * De borde a borde, filas con línea fina y encabezado fijo al hacer scroll.
+ */
+
+.tdat-desplazable {
+    overflow: auto;
+    border-top: 1px solid var(--tdat-borde-tabla);
+}
+
+.tdat-tabla {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.tdat-tabla[aria-busy="true"] tbody {
+    opacity: 0.55;
+    transition: opacity 150ms ease-out 150ms; /* solo si tarda: nada de parpadeo */
+}
+
+.tdat-tabla th,
+.tdat-tabla td {
+    box-sizing: border-box;
+    height: var(--tdat-alto-fila);
+    padding: 0 var(--tdat-celda-x);
+    border-bottom: 1px solid var(--tdat-borde-tabla);
+    text-align: left;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.tdat-tabla thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--tdat-fondo-encabezado);
+    border-bottom-color: var(--tdat-borde-encabezado);
+    color: var(--tdat-texto-suave);
+    font-weight: 500;
+}
+
+.tdat-tabla .tdat-numero {
+    text-align: right;
+}
+
+.tdat-ordenar {
+    display: inline-flex;
+    vertical-align: middle;
+    gap: 0.3em;
+    align-items: center;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+}
+
+.tdat-ordenar:hover,
+th[aria-sort="ascending"] .tdat-ordenar,
+th[aria-sort="descending"] .tdat-ordenar {
+    color: var(--tdat-texto);
+}
+
+.tdat-numero .tdat-ordenar {
+    flex-direction: row-reverse;
+}
+
+.tdat-orden {
+    display: inline-flex;
+    width: 1em;
+}
+
+.tdat-tabla tbody tr {
+    cursor: default;
+    transition: background-color 80ms ease-out;
+}
+
+/* Zebra solo sin agrupar: con grupos, las franjas se mezclarían con las filas de grupo. */
+.tdat-tabla:not(.tdat-agrupada) tbody tr[data-fila]:nth-child(even) {
+    background: var(--tdat-zebra);
+}
+
+.tdat-tabla tbody tr[data-fila]:hover {
+    background: var(--tdat-fila-hover);
+}
+
+.tdat-tabla tbody tr.tdat-marcada {
+    background: var(--tdat-marcada);
+}
+
+.tdat-tabla tfoot td {
+    position: sticky;
+    bottom: 0;
+    background: var(--tdat-fondo-encabezado);
+    border-bottom: 0;
+    border-top: 1px solid var(--tdat-borde-encabezado);
+    font-weight: 600;
+}
+
+.tdat-pie-etiqueta {
+    float: left;
+}
+
+.tdat-casilla {
+    width: 1%;
+    padding-right: 0;
+}
+
+.tdat-casilla input {
+    display: block;
+    width: 1rem;
+    height: 1rem;
+    margin: 0;
+    accent-color: var(--tdat-acento);
+    cursor: pointer;
+}
+
+.tdat-opcionales {
+    width: var(--tdat-ancho-final);
+    padding: 0 calc(var(--tdat-espacio) / 2);
+    text-align: right;
+}
+
+.tdat-si {
+    display: inline-flex;
+    color: var(--tdat-texto);
+}
+
+.tdat-ficha {
+    display: inline-flex;
+    gap: 2px;
+    align-items: center;
+    margin-right: 4px;
+    padding: 0 0.5em;
+    border: 1px solid var(--tdat-borde);
+    border-radius: var(--tdat-radio-faceta);
+    font-size: 0.9em;
+    line-height: 1.5;
+}
+
+.tdat-ficha button {
+    display: flex;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--tdat-texto-suave);
+    cursor: pointer;
+}
+
+.tdat-tabla .tdat-vacia td {
+    height: calc(var(--tdat-alto-fila) * 4);
+    border-bottom: 0;
+    color: var(--tdat-texto-suave);
+    text-align: center;
+    white-space: normal;
+}

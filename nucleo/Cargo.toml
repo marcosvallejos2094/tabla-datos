@@ -1,0 +1,22 @@
+[package]
+name = "tabla-datos"
+version = "0.0.1"
+edition = "2024"
+description = "Núcleo de una tabla de registros (filtrar, buscar, ordenar, paginar y totalizar) sin dependencias, pensado para WebAssembly."
+license = "Apache-2.0"
+authors = ["Marcos Vallejos"]
+publish = false
+
+[lib]
+name = "tabla_datos"
+crate-type = ["cdylib", "rlib"]
+
+# Sin dependencias, a propósito: el paquete tiene que poder usarse en cualquier proyecto web.
+[dependencies]
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

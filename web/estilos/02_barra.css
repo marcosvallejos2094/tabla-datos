@@ -1,0 +1,241 @@
+/* --- Barra: buscador, filtros y paginado ------------------------------------ */
+
+.tdat-barra {
+    display: flex;
+    gap: var(--tdat-espacio);
+    align-items: center;
+    padding: var(--tdat-espacio) var(--tdat-celda-x);
+}
+
+.tdat-buscador {
+    display: flex;
+    position: relative;
+    flex: 1 1 24rem;
+    flex-wrap: wrap;
+    gap: calc(var(--tdat-espacio) / 2);
+    align-items: center;
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 48rem;
+    min-height: var(--tdat-alto-control);
+    padding: 3px calc(var(--tdat-espacio) * 0.75);
+    border: 1px solid var(--tdat-borde);
+    border-radius: var(--tdat-radio);
+    background: var(--tdat-fondo);
+    cursor: text;
+    transition: border-color var(--tdat-transicion);
+}
+
+.tdat-buscador:focus-within {
+    border-color: var(--tdat-acento);
+}
+
+.tdat-lupa {
+    display: flex;
+    color: var(--tdat-texto-suave);
+}
+
+.tdat-facetas {
+    display: contents;
+}
+
+.tdat-entrada {
+    flex: 1 1 8rem;
+    min-width: 6rem;
+    height: calc(var(--tdat-alto-control) - 8px);
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+}
+
+.tdat-entrada::-webkit-search-cancel-button {
+    display: none;
+}
+
+/* Faceta: título del campo pegado a sus valores; se toca para editarla. */
+.tdat-faceta {
+    display: inline-flex;
+    align-items: stretch;
+    max-width: 100%;
+    overflow: hidden;
+    border: 1px solid var(--tdat-borde);
+    border-radius: var(--tdat-radio-faceta);
+    background: var(--tdat-fondo-suave);
+    cursor: pointer;
+    font-size: 0.92em;
+}
+
+.tdat-faceta:hover {
+    border-color: color-mix(in srgb, var(--tdat-texto) 30%, var(--tdat-borde));
+}
+
+.tdat-faceta-titulo {
+    display: flex;
+    align-items: center;
+    padding: 0 calc(var(--tdat-espacio) * 0.75);
+    border-right: 1px solid var(--tdat-borde);
+    background: var(--tdat-fondo-hover);
+    color: var(--tdat-texto-suave);
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.tdat-faceta-valores {
+    overflow: hidden;
+    padding: 1px calc(var(--tdat-espacio) * 0.75);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.tdat-faceta-valores em {
+    margin: 0 0.35em;
+    color: var(--tdat-texto-suave);
+    font-style: italic;
+}
+
+.tdat-faceta-quitar {
+    display: flex;
+    align-items: center;
+    padding: 0 calc(var(--tdat-espacio) / 2);
+    border: 0;
+    background: none;
+    color: var(--tdat-texto-suave);
+    cursor: pointer;
+}
+
+.tdat-faceta-quitar:hover {
+    background: var(--tdat-fondo-hover);
+    color: var(--tdat-texto);
+}
+
+/* Sugerencias: debajo del buscador, del mismo ancho. */
+.tdat-sugerencias {
+    position: absolute;
+    top: calc(100% + 4px);
+    right: -1px;
+    left: -1px;
+    z-index: var(--tdat-capa-menu);
+    max-height: 22rem;
+    overflow-y: auto;
+    padding: calc(var(--tdat-espacio) / 2);
+    border-radius: var(--tdat-radio-menu);
+    background: var(--tdat-fondo-menu);
+    box-shadow: var(--tdat-sombra-menu);
+    animation: tdat-aparecer 120ms ease-out;
+}
+
+.tdat-sugerencias[hidden] {
+    display: none;
+}
+
+.tdat-sugerencia {
+    display: flex;
+    gap: calc(var(--tdat-espacio) / 2);
+    align-items: center;
+    min-height: calc(var(--tdat-alto-control) - 4px);
+    padding: 0 var(--tdat-espacio);
+    border-radius: var(--tdat-radio);
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.tdat-sugerencia-texto {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.tdat-sugerencia b {
+    font-weight: 600;
+}
+
+.tdat-sugerencia.tdat-hija {
+    padding-left: calc(var(--tdat-espacio) * 3.5);
+}
+
+.tdat-sugerencia[aria-disabled="true"] {
+    color: var(--tdat-texto-suave);
+    cursor: default;
+}
+
+.tdat-sugerencia.tdat-activa {
+    background: var(--tdat-fondo-hover);
+}
+
+.tdat-desplegar {
+    display: flex;
+    flex: none;
+    justify-content: center;
+    width: 1.25em;
+    color: var(--tdat-texto-suave);
+    transition: transform 160ms ease-out;
+}
+
+.tdat-desplegar.tdat-abierto {
+    transform: rotate(90deg);
+}
+
+.tdat-contador {
+    min-width: 1.25em;
+    padding: 0 0.35em;
+    border-radius: 999px;
+    background: var(--tdat-acento);
+    color: var(--tdat-acento-texto);
+    font-size: 0.8em;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.tdat-contador[hidden] {
+    display: none;
+}
+
+.tdat-paginador {
+    display: flex;
+    gap: 2px;
+    align-items: center;
+    margin-left: auto;
+    color: var(--tdat-texto-suave);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.tdat-rango {
+    margin-right: calc(var(--tdat-espacio) / 2);
+}
+
+.tdat-seleccion {
+    display: flex;
+    gap: calc(var(--tdat-espacio) * 1.5);
+    align-items: center;
+    margin-left: auto;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.tdat-seleccion:not([hidden]) + .tdat-paginador {
+    margin-left: var(--tdat-espacio);
+}
+
+.tdat-seleccion[hidden] {
+    display: none;
+}
+
+@media (max-width: 40rem) {
+    .tdat-barra {
+        flex-wrap: wrap;
+    }
+
+    .tdat-buscador {
+        flex-basis: 100%;
+        max-width: none;
+    }
+}
+
+/* El borde del buscador ya marca el foco: la caja de adentro no lleva el suyo. */
+.tdat .tdat-entrada:focus-visible {
+    outline: none;
+}

@@ -1,0 +1,80 @@
+/* --- Agrupar ------------------------------------------------------------------------
+ * Filas de grupo: nombre con flecha, cantidad en gris y totales en sus columnas.
+ * La sangría crece un paso por nivel.
+ */
+
+.tdat-tabla {
+    --tdat-sangria-grupo: calc(var(--tdat-espacio) * 2.5);
+}
+
+.tdat-tabla tr.tdat-grupo {
+    cursor: pointer;
+}
+
+.tdat-tabla tr.tdat-grupo td {
+    background: var(--tdat-zebra);
+    font-weight: 500;
+}
+
+.tdat-tabla tr.tdat-grupo:hover td {
+    background: var(--tdat-fila-hover);
+}
+
+.tdat-tabla tr.tdat-grupo:focus-visible {
+    outline: 2px solid var(--tdat-foco);
+    outline-offset: -2px;
+}
+
+.tdat-tabla tr.tdat-grupo td:first-child,
+.tdat-tabla tr.tdat-mas td {
+    padding-left: calc(var(--tdat-celda-x) / 2 + var(--tdat-nivel, 0) * var(--tdat-sangria-grupo));
+}
+
+.tdat-grupo-nombre {
+    display: inline-flex;
+    gap: calc(var(--tdat-espacio) / 2);
+    align-items: center;
+    max-width: 100%;
+}
+
+.tdat-grupo-total {
+    float: right;
+    margin-left: var(--tdat-espacio);
+    font-variant-numeric: tabular-nums;
+}
+
+.tdat-grupo-texto {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.tdat-grupo-cantidad {
+    color: var(--tdat-texto-suave);
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+}
+
+.tdat-grupo-cantidad::before {
+    content: "(";
+}
+
+.tdat-grupo-cantidad::after {
+    content: ")";
+}
+
+.tdat-tabla tr.tdat-mas td {
+    height: var(--tdat-alto-fila);
+}
+
+.tdat-otro-campo {
+    display: block;
+    padding: calc(var(--tdat-espacio) / 4) calc(var(--tdat-espacio) / 2);
+}
+
+.tdat-faceta-valores .tdat-nivel-siguiente {
+    font-style: normal;
+}
+
+.tdat-boton[hidden] {
+    display: none;
+}

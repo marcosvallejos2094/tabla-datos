@@ -1,0 +1,77 @@
+{
+  "name": "tabla-datos",
+  "version": "0.1.0",
+  "description": "Tabla de registros para la web, sin dependencias: buscador con facetas, filtros, reglas, agrupar, orden, paginado, columnas a mano, selección y totales. Núcleo WebAssembly, componente web y CSS.",
+  "type": "module",
+  "main": "./dist/tabla_datos.js",
+  "module": "./dist/tabla_datos.js",
+  "unpkg": "./dist/tabla_datos.js",
+  "jsdelivr": "./dist/tabla_datos.js",
+  "exports": {
+    ".": "./dist/tabla_datos.js",
+    "./ligera": "./dist/tabla_datos_ligera.js",
+    "./estilos.css": "./dist/tabla_datos.css",
+    "./estilos.capa.css": "./dist/tabla_datos.capa.css",
+    "./tabla_datos.wasm": "./dist/tabla_datos.wasm"
+  },
+  "files": [
+    "dist",
+    "NOTICE"
+  ],
+  "sideEffects": [
+    "./dist/tabla_datos.js",
+    "./dist/tabla_datos_ligera.js",
+    "./dist/exportaciones.js",
+    "./dist/componente/elemento.js",
+    "*.css"
+  ],
+  "scripts": {
+    "construir": "node herramientas/construir.mjs",
+    "ejemplo": "node herramientas/construir.mjs && node herramientas/servir.mjs",
+    "probar": "node --test pruebas/*.test.mjs",
+    "test": "node --test pruebas/*.test.mjs",
+    "prepublishOnly": "node herramientas/construir.mjs && node --test pruebas/*.test.mjs"
+  },
+  "keywords": [
+    "tabla",
+    "tabla-datos",
+    "data-grid",
+    "datagrid",
+    "data-table",
+    "list-view",
+    "search",
+    "faceted-search",
+    "filtros",
+    "buscador",
+    "group-by",
+    "webassembly",
+    "wasm",
+    "rust",
+    "web-component",
+    "custom-element",
+    "react",
+    "vue",
+    "angular",
+    "solidjs",
+    "sin-dependencias",
+    "zero-dependencies",
+    "spanish",
+    "paraguay"
+  ],
+  "author": "Marcos Vallejos",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/marcosvallejos2094/tabla-datos#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/marcosvallejos2094/tabla-datos.git"
+  },
+  "bugs": {
+    "url": "https://github.com/marcosvallejos2094/tabla-datos/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
