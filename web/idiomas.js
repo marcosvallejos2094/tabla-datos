@@ -5,8 +5,11 @@
  */
 
 import { ES } from "./idiomas/es.js";
+import { EN } from "./idiomas/en.js";
+import { PT } from "./idiomas/pt.js";
+import { GN } from "./idiomas/gn.js";
 
-const IDIOMAS = new Map([["es", ES]]);
+const IDIOMAS = new Map([["es", ES], ["en", EN], ["pt", PT], ["gn", GN]]);
 
 /** Idiomas disponibles. */
 export function idiomasDisponibles() {
